@@ -35,7 +35,7 @@ export async function launchWithAction({extension = resolve(root, process.env.LI
     ...(headless ? ['--headless=new'] : []), '--remote-debugging-pipe', '--enable-unsafe-extension-debugging',
     // Ubuntu blocks the unprivileged namespaces Chrome's sandbox needs; Playwright's launches turn it off too.
     ...(process.platform === 'linux' ? ['--no-sandbox'] : []),
-    `--user-data-dir=${profile}`, `--disable-extensions-except=${extension}`, `--load-extension=${extension}`,
+    '--use-mock-keychain', '--password-store=basic', `--user-data-dir=${profile}`, `--disable-extensions-except=${extension}`, `--load-extension=${extension}`,
     '--no-first-run', '--disable-background-networking', '--disable-component-update', ...args, 'about:blank',
   ], {stdio: ['ignore', 'ignore', 'pipe', 'pipe', 'pipe'], env: {...process.env, ...browserHome(resolve(profile, 'home'))}});
   // Keep Chrome's last output, to explain a Chrome that exits at startup.
